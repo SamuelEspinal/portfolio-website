@@ -1,0 +1,8 @@
+.ai-work/
+.idea/
+build/
+node_modules/
+
+# Preserve the manually wrapped prose and equations.
+src/projects/raytracing/rayTracingContent.js
+src/projects/raytracing/rayTracingMath.js

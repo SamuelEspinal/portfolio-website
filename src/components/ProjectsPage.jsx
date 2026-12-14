@@ -20,15 +20,23 @@ const ProjectsPage = () => (
           <p id="scorpion-chess-description">
             A chess game with a smart bot you can play against. Built with Java.
           </p>
-          <span className="card-action">Explore project <span aria-hidden="true">→</span></span>
+          <span className="card-action">
+            Explore project <span aria-hidden="true">→</span>
+          </span>
         </div>
       </Link>
-      <Link to="/projects/ray-tracing" className="projectPage-card" aria-labelledby="ray-tracing-title">
+      <Link
+        to="/projects/ray-tracing"
+        className="projectPage-card"
+        aria-labelledby="ray-tracing-title"
+      >
         <img className="card-image" src={rayTracing.cover} alt="" loading="lazy" />
         <div className="card-content">
           <h2 id="ray-tracing-title">Ray Tracing</h2>
           <p>{rayTracing.summary}</p>
-          <span className="card-action">Explore project <span aria-hidden="true">→</span></span>
+          <span className="card-action">
+            Explore project <span aria-hidden="true">→</span>
+          </span>
         </div>
       </Link>
     </div>

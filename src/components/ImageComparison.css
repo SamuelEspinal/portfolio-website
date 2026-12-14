@@ -78,14 +78,20 @@
   border-radius: 4px;
   background: #111113dd;
   color: var(--accent);
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   font-size: 0.75rem;
   pointer-events: none;
 }
-.image-comparison-label-before { left: 12px; }
-.image-comparison-label-after { right: 12px; }
+.image-comparison-label-before {
+  left: 12px;
+}
+.image-comparison-label-after {
+  right: 12px;
+}
 :root body .image-comparison-frame input[type="range"] {
-  cursor: var(--cursor-slider, url("/cursors/slider.svg")) 16 16, ew-resize;
+  cursor:
+    var(--cursor-slider, url("/cursors/slider.svg")) 16 16,
+    ew-resize;
 }
 
 .image-comparison-enlarge {

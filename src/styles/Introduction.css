@@ -7,31 +7,22 @@
 
 .intro-content h2,
 .intro-content p {
-  opacity: 1; /* Fallback: Make visible */
+  opacity: 1;
   transform: translateY(50px);
-  transition: opacity 1.5s ease-out, transform 1.5s ease-out;
+  transition:
+    opacity 1.5s ease-out,
+    transform 1.5s ease-out;
 }
 
 .introduction.visible .intro-content h2 {
-  opacity: 1; /* Fade-in */
-  transform: translateY(0); /* Bring it to normal position */
+  opacity: 1;
+  transform: translateY(0);
   color: var(--accent);
 }
 
 .introduction.visible .intro-content p {
-  opacity: 1; /* Fade-in */
-  transform: translateY(0); /* Bring it to normal position */
-}
-
-.introduction .intro-content h2 {
-  opacity: 0; /* Initially hidden */
-  transform: translateY(20px);
-  color: var(--accent);
-}
-
-.introduction .intro-content p {
-  opacity: 0; /* Initially hidden */
-  transform: translateY(20px);
+  opacity: 1;
+  transform: translateY(0);
 }
 
 .intro-content h2 {
@@ -55,11 +46,9 @@
   max-width: 760px;
   margin-inline: auto;
 }
-.introduction .intro-content h2 {
-  text-align: center;
-  margin-bottom: 28px;
-}
 .introduction .intro-content p {
+  opacity: 0;
+  transform: translateY(20px);
   max-width: 65ch;
   margin-inline: auto;
   text-align: left;
@@ -82,10 +71,13 @@
   inset: 0 0 auto;
   height: clamp(70px, 9vw, 120px);
   background: var(--accent);
-  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 160' preserveAspectRatio='none'%3E%3Cdefs%3E%3ClinearGradient id='a' x1='0' y1='0' x2='1' y2='0'%3E%3Cstop stop-color='%23fca311' stop-opacity='0'/%3E%3Cstop offset='.25' stop-color='%23fca311' stop-opacity='.65'/%3E%3Cstop offset='.75' stop-color='%23fca311' stop-opacity='.65'/%3E%3Cstop offset='1' stop-color='%23fca311' stop-opacity='0'/%3E%3C/linearGradient%3E%3C/defs%3E%3Cpath d='M0 95 C240 150 360 15 720 70 S1200 155 1440 65' fill='none' stroke='url(%23a)' stroke-width='2'/%3E%3Cpath d='M0 115 C240 170 360 35 720 90 S1200 175 1440 85' fill='none' stroke='url(%23a)' stroke-opacity='.3' stroke-width='1'/%3E%3C/svg%3E") center / 100% 100% no-repeat;
+  mask: url("/graphics/about-divider.svg") center / 100% 100% no-repeat;
   pointer-events: none;
 }
 .introduction .intro-content h2 {
+  opacity: 0;
+  transform: translateY(20px);
+  text-align: center;
   color: var(--accent);
   font-size: clamp(2rem, 4vw, 3rem);
   margin-bottom: 32px;

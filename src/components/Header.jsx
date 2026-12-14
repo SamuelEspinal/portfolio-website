@@ -1,8 +1,8 @@
-import React from 'react';
+import React from "react";
 import SitePlayground from "./playground/SitePlayground";
 import ReadingProgress from "./ReadingProgress";
-import { Link } from 'react-router-dom'; 
-import '../styles/Header.css';
+import { Link } from "react-router-dom";
+import "../styles/Header.css";
 
 const Header = () => {
   return (
@@ -12,9 +12,15 @@ const Header = () => {
           <Link to="/">Samuel Espinal</Link>
         </h1>
         <ul className="nav-links">
-          <li><Link to="/projects">Projects</Link></li>
-          <li><Link to="/aboutMe">About</Link></li>
-          <li><Link to="/contactMe">Contact</Link></li>
+          <li>
+            <Link to="/projects">Projects</Link>
+          </li>
+          <li>
+            <Link to="/aboutMe">About</Link>
+          </li>
+          <li>
+            <Link to="/contactMe">Contact</Link>
+          </li>
         </ul>
       </nav>
       <SitePlayground />

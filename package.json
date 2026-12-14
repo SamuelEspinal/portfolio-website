@@ -19,7 +19,9 @@
     "build": "vite build",
     "test": "vitest run",
     "test:watch": "vitest",
-    "preview": "vite preview --host 127.0.0.1 --port 4173"
+    "preview": "vite preview --host 127.0.0.1 --port 4173",
+    "format": "prettier --write src public index.html vite.config.mjs package.json README.md .prettierrc.json",
+    "format:check": "prettier --check src public index.html vite.config.mjs package.json README.md .prettierrc.json"
   },
   "devDependencies": {
     "@testing-library/dom": "^10.4.2",
@@ -29,6 +31,8 @@
     "@types/katex": "^0.16.8",
     "@vitejs/plugin-react": "^6.3.1",
     "jsdom": "^28.1.0",
+    "postcss": "^8.5.35",
+    "prettier": "^3.10.2",
     "vite": "^8.4.2",
     "vitest": "^5.1.2"
   },

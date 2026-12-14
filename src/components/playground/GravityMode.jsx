@@ -5,7 +5,6 @@ export default function GravityMode({ onClose }) {
   const dialogRef = useRef(null);
   const canvasRef = useRef(null);
 
-
   useEffect(() => {
     const dialog = dialogRef.current;
     const canvas = canvasRef.current;
@@ -38,29 +37,60 @@ export default function GravityMode({ onClose }) {
           range.setEnd(node, match.index + match[0].length);
           const rect = range.getBoundingClientRect();
           if (rect.width < 1 || rect.bottom < 0 || rect.top > height - 70) continue;
-          const body = Bodies.rectangle(rect.left + rect.width / 2, rect.top + rect.height / 2, Math.min(rect.width, width - 20), Math.max(16, rect.height * 0.85), {
-            restitution: 0.48, friction: 0.5, frictionAir: 0.008,
-          });
+          const body = Bodies.rectangle(
+            rect.left + rect.width / 2,
+            rect.top + rect.height / 2,
+            Math.min(rect.width, width - 20),
+            Math.max(16, rect.height * 0.85),
+            {
+              restitution: 0.48,
+              friction: 0.5,
+              frictionAir: 0.008,
+            },
+          );
           Body.setAngularVelocity(body, (Math.random() - 0.5) * 0.04);
-          particles.push({ body, text: match[0], font: style.font, color: style.color, size: parseFloat(style.fontSize) });
+          particles.push({
+            body,
+            text: match[0],
+            font: style.font,
+            color: style.color,
+            size: parseFloat(style.fontSize),
+          });
         }
       }
       originals.push([element, element.style.visibility]);
       element.style.visibility = "hidden";
     }
     if (!particles.length) {
-      for (const [index, text] of ["Samuel", "Espinal", "Java", "Chess", "Ray", "Tracing"].entries()) {
-        particles.push({ body: Bodies.rectangle(width / 2, 100 + index * 50, 100, 34, { restitution: 0.6 }), text, font: "600 24px Poppins, sans-serif", color: getComputedStyle(document.documentElement).getPropertyValue("--accent") || "#fca311", size: 24 });
+      for (const [index, text] of [
+        "Samuel",
+        "Espinal",
+        "Java",
+        "Chess",
+        "Ray",
+        "Tracing",
+      ].entries()) {
+        particles.push({
+          body: Bodies.rectangle(width / 2, 100 + index * 50, 100, 34, { restitution: 0.6 }),
+          text,
+          font: "600 24px Poppins, sans-serif",
+          color:
+            getComputedStyle(document.documentElement).getPropertyValue("--accent") || "#fca311",
+          size: 24,
+        });
       }
     }
     Composite.add(engine.world, [
-      ...particles.map(particle => particle.body),
+      ...particles.map((particle) => particle.body),
       Bodies.rectangle(width / 2, height + 30, width * 2, 60, { isStatic: true }),
       Bodies.rectangle(-30, height / 2, 60, height * 3, { isStatic: true }),
       Bodies.rectangle(width + 30, height / 2, 60, height * 3, { isStatic: true }),
     ]);
     const mouse = Mouse.create(canvas);
-    const constraint = MouseConstraint.create(engine, { mouse, constraint: { stiffness: 0.15, render: { visible: false } } });
+    const constraint = MouseConstraint.create(engine, {
+      mouse,
+      constraint: { stiffness: 0.15, render: { visible: false } },
+    });
     Composite.add(engine.world, constraint);
     // Gravity dragging should not let Matter's wheel listener interrupt page behavior.
     canvas.removeEventListener("wheel", mouse.mousewheel);
@@ -70,7 +100,7 @@ export default function GravityMode({ onClose }) {
 
     let frame;
     let last = performance.now();
-    const draw = now => {
+    const draw = (now) => {
       Engine.update(engine, Math.min(now - last, 1000 / 60));
       last = now;
       context.clearRect(0, 0, width, height);
@@ -102,15 +132,32 @@ export default function GravityMode({ onClose }) {
       canvas.removeEventListener("touchend", mouse.mouseup);
       Composite.clear(engine.world, false);
       Engine.clear(engine);
-      originals.forEach(([element, visibility]) => { element.style.visibility = visibility; });
+      originals.forEach(([element, visibility]) => {
+        element.style.visibility = visibility;
+      });
       document.body.style.overflow = previousOverflow;
     };
   }, [onClose]);
 
   return (
-    <dialog className="gravity-dialog" ref={dialogRef} aria-label="Gravity mode" onCancel={event => { event.preventDefault(); onClose(); }}>
+    <dialog
+      className="gravity-dialog"
+      ref={dialogRef}
+      aria-label="Gravity mode"
+      onCancel={(event) => {
+        event.preventDefault();
+        onClose();
+      }}
+    >
       <canvas ref={canvasRef} aria-label="Words fall, bounce, and can be dragged around." />
-      <button type="button" className="gravity-bubble gravity-bubble-reset" onClick={onClose} autoFocus>Reset</button>
+      <button
+        type="button"
+        className="gravity-bubble gravity-bubble-reset"
+        onClick={onClose}
+        autoFocus
+      >
+        Reset
+      </button>
     </dialog>
   );
 }

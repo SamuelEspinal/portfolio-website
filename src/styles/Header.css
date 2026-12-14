@@ -1,6 +1,6 @@
 /* Header styles */
 .header {
-  position: fixed; 
+  position: fixed;
   top: 0;
   left: 0;
   width: 100%;
@@ -8,7 +8,7 @@
   color: #ffffff;
   z-index: 1000;
   padding: 20px 0;
-  backdrop-filter: blur(5px); 
+  backdrop-filter: blur(5px);
 }
 
 .nav {
@@ -19,34 +19,34 @@
 }
 
 .logo {
-  color: #ffffff; 
+  color: #ffffff;
   font-size: 2rem;
 }
 
 .nav-links {
   list-style: none;
-  display: flex; 
+  display: flex;
   margin: 0;
   padding: 0;
 }
 
 .nav-links li {
-  margin-right: 20px; 
+  margin-right: 20px;
 }
 
 .nav-links a {
   text-decoration: none;
-  color: var(--accent); 
+  color: var(--accent);
   font-size: 1.2rem;
   transition: color 0.3s ease;
 }
 
 .nav-links a:hover {
-  color: var(--accent-hover); 
+  color: var(--accent-hover);
 }
 
 .logo a:hover {
-  color: var(--accent); /* Optional: Add hover effect */
+  color: var(--accent);
   transition: color 0.3s ease;
 }
 

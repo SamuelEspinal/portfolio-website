@@ -15,14 +15,22 @@ async function fillForm(user) {
 
 test("prevents duplicate sends and confirms success", async () => {
   let resolveSend;
-  emailjs.send.mockReturnValue(new Promise(resolve => { resolveSend = resolve; }));
+  emailjs.send.mockReturnValue(
+    new Promise((resolve) => {
+      resolveSend = resolve;
+    }),
+  );
   const user = userEvent.setup();
   render(<ContactMe />);
   await fillForm(user);
   await user.dblClick(screen.getByRole("button", { name: "Send" }));
   expect(emailjs.send).toHaveBeenCalledTimes(1);
-  expect(emailjs.send).toHaveBeenCalledWith(expect.any(String), expect.any(String),
-    { name: "Sam", email: "sam@example.com", message: "Hello!" }, expect.any(String));
+  expect(emailjs.send).toHaveBeenCalledWith(
+    expect.any(String),
+    expect.any(String),
+    { name: "Sam", email: "sam@example.com", message: "Hello!" },
+    expect.any(String),
+  );
   expect(screen.getByRole("button", { name: /sending/i })).toBeDisabled();
   await act(async () => resolveSend({ status: 200 }));
   expect(screen.getByRole("status")).toHaveTextContent("Your message has been sent");

@@ -36,15 +36,24 @@ export const equationVariables = {
 export default function MathVariables({ text, variables = [] }) {
   if (!variables.length) return text;
   const tokens = [...new Set(variables)].sort((a, b) => b.length - a.length);
-  const escaped = tokens.map(token => token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+  const escaped = tokens.map((token) => token.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
   const pattern = new RegExp("(?<![A-Za-z0-9_])(" + escaped.join("|") + ")(?![A-Za-z0-9_])", "g");
   const parts = [];
   let previous = 0;
   for (const match of text.matchAll(pattern)) {
     // An indefinite article at the start of a sentence is still prose.
-    if (match[0] === "A" && (match.index === 0 || /[.!?]\s$/.test(text.slice(0, match.index))) && /^\s+[a-z]/.test(text.slice(match.index + 1))) continue;
+    if (
+      match[0] === "A" &&
+      (match.index === 0 || /[.!?]\s$/.test(text.slice(0, match.index))) &&
+      /^\s+[a-z]/.test(text.slice(match.index + 1))
+    )
+      continue;
     parts.push(text.slice(previous, match.index));
-    parts.push(<span className="math-variable" key={match.index}>{match[0]}</span>);
+    parts.push(
+      <span className="math-variable" key={match.index}>
+        {match[0]}
+      </span>,
+    );
     previous = match.index + match[0].length;
   }
   parts.push(text.slice(previous));

@@ -79,18 +79,20 @@
 
 .animated-letters {
   display: inline-block; /* Allows animation for each letter */
-  transition: transform 0.3s ease, color 0.3s ease; /* Smooth animation */
+  transition:
+    transform 0.3s ease,
+    color 0.3s ease; /* Smooth animation */
   color: #ffffff; /* Default letter color */
   cursor: pointer; /* Indicates interactivity */
 }
 
 .animated-letters:hover {
-  transform: translateY(-.7vw); /* Move the letter up */
+  transform: translateY(-0.7vw); /* Move the letter up */
   color: var(--accent); /* Change color on hover */
 }
 
 .animated-letters.nearby {
-  transform: translateY(-.3vw);
+  transform: translateY(-0.3vw);
   color: var(--accent-hover);
 }
 
@@ -108,15 +110,15 @@
   text-decoration: none;
   border-radius: 5px;
   font-size: 1rem;
-  transition: background-color 0.3s ease, transform 0.2s ease;
+  transition:
+    background-color 0.3s ease,
+    transform 0.2s ease;
 }
 
 .cta-button:hover {
   background-color: var(--accent-hover);
   transform: scale(1.05);
 }
-
-
 
 @media (max-width: 768px) {
   .hero {

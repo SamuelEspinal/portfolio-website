@@ -25,23 +25,24 @@
 .project-card {
   position: relative;
   width: 15vw;
-  min-height: 5vw; 
+  min-height: 5vw;
   border-radius: 1.5vw;
   overflow: hidden;
   background: rgba(255, 255, 255, 0.1); /* Glass effect */
   border: 1px solid rgba(255, 255, 255, 0.2);
   box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
-  backdrop-filter: blur(.5vw);
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
+  backdrop-filter: blur(0.5vw);
+  transition:
+    transform 0.3s ease,
+    box-shadow 0.3s ease;
   cursor: pointer;
   display: flex;
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: .8vw;
+  padding: 0.8vw;
   margin-bottom: 10vw;
 }
-
 
 /* Hover Animation */
 .project-card:hover {
@@ -96,7 +97,9 @@
   border-radius: 5px;
   text-decoration: none;
   font-weight: bold;
-  transition: background-color 0.3s ease, color 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
 
 .project-card-content .btn:hover {

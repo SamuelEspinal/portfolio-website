@@ -11,12 +11,14 @@ test("shows accessible links for both projects", () => {
   const card = screen.getByRole("link", { name: "Scorpion Chess" });
   expect(card).toHaveAttribute("href", "/projects/scorpion-chess");
   expect(card).toHaveAccessibleDescription(
-    "A chess game with a smart bot you can play against. Built with Java."
+    "A chess game with a smart bot you can play against. Built with Java.",
   );
   expect(within(card).getByRole("heading", { name: "Scorpion Chess" })).toBeVisible();
-  expect(screen.getAllByRole("link").filter(link =>
-    link.getAttribute("href").startsWith("/projects/")
-  )).toEqual([card, screen.getByRole("link", { name: "Ray Tracing" })]);
+  expect(
+    screen
+      .getAllByRole("link")
+      .filter((link) => link.getAttribute("href").startsWith("/projects/")),
+  ).toEqual([card, screen.getByRole("link", { name: "Ray Tracing" })]);
 });
 
 test("opens Scorpion Chess when the project card is clicked", async () => {
@@ -25,8 +27,9 @@ test("opens Scorpion Chess when the project card is clicked", async () => {
   await user.click(screen.getByRole("link", { name: "Scorpion Chess" }));
   expect(window.location.pathname).toBe("/projects/scorpion-chess");
   expect(screen.getByRole("heading", { name: "Scorpion Chess" })).toBeVisible();
-  expect(screen.getByRole("link", { name: /challenge scorpion chess on lichess/i }))
-    .toHaveAttribute("href", "https://lichess.org/?user=ScorpionChessBOT#friend");
+  expect(
+    screen.getByRole("link", { name: /challenge scorpion chess on lichess/i }),
+  ).toHaveAttribute("href", "https://lichess.org/?user=ScorpionChessBOT#friend");
   expect(screen.queryByRole("link", { name: /download/i })).not.toBeInTheDocument();
 });
 
@@ -57,7 +60,7 @@ test.each(["/projects/rpg-game", "/projects/shakespeare-ai"])(
     render(<App />);
     expect(window.location.pathname).toBe("/projects");
     expect(screen.getByRole("link", { name: "Scorpion Chess" })).toBeVisible();
-  }
+  },
 );
 
 test("opens the Ray Tracing project scaffold", async () => {

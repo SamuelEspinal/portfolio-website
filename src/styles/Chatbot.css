@@ -1,6 +1,6 @@
 .chatbot-container {
   position: fixed;
-  bottom: .5vw;
+  bottom: 0.5vw;
   right: 1vw;
   z-index: 1000;
 }
@@ -18,7 +18,10 @@
   color: white;
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.2);
   cursor: pointer;
-  transition: transform 0.3s ease, background-color 0.3s ease, box-shadow 0.3s ease;
+  transition:
+    transform 0.3s ease,
+    background-color 0.3s ease,
+    box-shadow 0.3s ease;
 }
 
 .chat-bubble:hover {
@@ -44,7 +47,10 @@
   flex-direction: column;
   border-radius: 10px;
   overflow: hidden;
-  transition: transform 0.5s ease, opacity 0.5s ease, visibility 0.5s ease;
+  transition:
+    transform 0.5s ease,
+    opacity 0.5s ease,
+    visibility 0.5s ease;
   opacity: 0;
   transform: scale(0.8);
   visibility: hidden;
@@ -208,8 +214,6 @@
     opacity: 0.2;
   }
 }
-
-/* Fade-in animation for bot messages */
 @keyframes fadeIn {
   0% {
     opacity: 0;

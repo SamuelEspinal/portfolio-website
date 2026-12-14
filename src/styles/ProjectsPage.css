@@ -34,7 +34,9 @@
   color: #fff;
   text-decoration: none;
   text-align: left;
-  transition: border-color 240ms ease, transform 240ms ease;
+  transition:
+    border-color 240ms ease,
+    transform 240ms ease;
 }
 .projectPage-card::after {
   content: "";
@@ -54,7 +56,9 @@
   object-fit: cover;
   object-position: center 35%;
   opacity: 0.85;
-  transition: transform 400ms ease, opacity 400ms ease;
+  transition:
+    transform 400ms ease,
+    opacity 400ms ease;
 }
 .projectPage-card .card-content {
   width: 100%;

@@ -2,7 +2,7 @@
   padding: 20px;
   background-color: #1a1a1d;
   color: rgb(228, 227, 227);
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
   line-height: 1.6;
 }
 
@@ -69,7 +69,7 @@
   margin-right: 15px;
   padding: 10px 20px;
   background-color: var(--accent);
-  color:#1a1a1d;
+  color: #1a1a1d;
   text-decoration: none;
   border-radius: 5px;
   transition: background-color 0.3s ease;
@@ -82,15 +82,15 @@
 .code-block {
   margin-top: 20px;
   display: flex;
-  justify-content: center; 
-  align-items: center; 
+  justify-content: center;
+  align-items: center;
 }
 
 .table-container {
   margin: 20px auto;
   max-width: 800px;
   text-align: center;
-  font-family: 'Poppins', sans-serif;
+  font-family: "Poppins", sans-serif;
 }
 
 .summary-table {
@@ -129,7 +129,7 @@
 }
 
 .word-highlight {
-  color: var(--accent); 
+  color: var(--accent);
   font-weight: bold;
 }
 
@@ -139,12 +139,14 @@
   right: 20px;
   padding: 10px 20px;
   background-color: var(--accent);
-  color:#1a1a1d;
+  color: #1a1a1d;
   border: none;
   border-radius: 5px;
   font-size: 1rem;
   cursor: pointer;
-  transition: background-color 0.3s ease, transform 0.3s ease;
+  transition:
+    background-color 0.3s ease,
+    transform 0.3s ease;
   z-index: 1000;
 }
 
@@ -152,8 +154,6 @@
   background-color: var(--accent-hover);
   transform: scale(1.1); /* Slight zoom effect on hover */
 }
-
-
 
 .chess-game-content > ul,
 .chess-game-description ul {

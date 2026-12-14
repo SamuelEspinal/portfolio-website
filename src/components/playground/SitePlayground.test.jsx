@@ -13,7 +13,9 @@ test("theme dial applies and saves an accent, then reset restores orange", () =>
   expect(accent).toMatch(/^#[0-9a-f]{6}$/);
   expect(accent).not.toBe("#fca311");
   expect(JSON.parse(localStorage.getItem("portfolio-accent")).color).toBe(accent);
-  expect(document.documentElement.style.getPropertyValue("--cursor-slider")).toContain("data:image/svg+xml");
+  expect(document.documentElement.style.getPropertyValue("--cursor-slider")).toContain(
+    "data:image/svg+xml",
+  );
   fireEvent.click(screen.getByRole("button", { name: "Reset to default" }));
   expect(document.documentElement.style.getPropertyValue("--accent")).toBe("#fca311");
   expect(localStorage.getItem("portfolio-accent")).toBeNull();

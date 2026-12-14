@@ -15,7 +15,9 @@
   color: var(--accent);
   font-size: 1.5rem;
 }
-.site-playground summary::-webkit-details-marker { display: none; }
+.site-playground summary::-webkit-details-marker {
+  display: none;
+}
 .playground-panel {
   position: absolute;
   top: 52px;
@@ -66,7 +68,9 @@
   font: inherit;
   font-size: 0.875rem;
 }
-.header .nav { padding-right: 76px; }
+.header .nav {
+  padding-right: 76px;
+}
 .gravity-dialog {
   position: fixed;
   inset: 0;
@@ -81,7 +85,9 @@
   color: white;
   overflow: hidden;
 }
-.gravity-dialog::backdrop { background: #1a1a1d44; }
+.gravity-dialog::backdrop {
+  background: #1a1a1d44;
+}
 .gravity-dialog canvas {
   display: block;
   width: 100%;
@@ -89,10 +95,20 @@
   touch-action: none;
 }
 @media (max-width: 768px) {
-  .site-playground { top: 7px; right: 12px; }
-  .site-playground summary { width: 36px; height: 36px; }
-  .header .nav { padding-inline: 12px; }
-  .header .logo { padding-inline: 40px; }
+  .site-playground {
+    top: 7px;
+    right: 12px;
+  }
+  .site-playground summary {
+    width: 36px;
+    height: 36px;
+  }
+  .header .nav {
+    padding-inline: 12px;
+  }
+  .header .logo {
+    padding-inline: 40px;
+  }
 }
 
 .gravity-bubble {
@@ -110,7 +126,9 @@
   background: #1a1a1dee;
   color: var(--accent);
   box-shadow: 0 4px 16px #0004;
-  font: 600 0.75rem "Poppins", sans-serif;
+  font:
+    600 0.75rem "Poppins",
+    sans-serif;
 }
 .gravity-bubble:hover {
   border-color: var(--accent);
@@ -127,10 +145,10 @@
 }
 
 :root body .playground-panel label {
-  cursor: var(--cursor-arrow, url("/cursors/arrow.svg")) 4 3, auto;
+  cursor:
+    var(--cursor-arrow, url("/cursors/arrow.svg")) 4 3,
+    auto;
 }
-
-
 
 .rainbow-control {
   display: flex;

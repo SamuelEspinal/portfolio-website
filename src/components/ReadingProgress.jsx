@@ -24,7 +24,14 @@ export default function ReadingProgress() {
     const update = () => {
       frame = 0;
       const bounds = main.getBoundingClientRect();
-      setProgress(readingPercentage(bounds.top, bounds.height, header.getBoundingClientRect().bottom, window.innerHeight));
+      setProgress(
+        readingPercentage(
+          bounds.top,
+          bounds.height,
+          header.getBoundingClientRect().bottom,
+          window.innerHeight,
+        ),
+      );
     };
     const schedule = () => {
       if (!frame) frame = requestAnimationFrame(update);
@@ -45,8 +52,18 @@ export default function ReadingProgress() {
 
   if (!enabled) return null;
   return (
-    <div className="reading-progress" role="progressbar" aria-label="Reading progress" aria-valuemin={0} aria-valuemax={100} aria-valuenow={progress}>
-      <div className="reading-progress-fill" style={{ transform: "scaleX(" + progress / 100 + ")" }} />
+    <div
+      className="reading-progress"
+      role="progressbar"
+      aria-label="Reading progress"
+      aria-valuemin={0}
+      aria-valuemax={100}
+      aria-valuenow={progress}
+    >
+      <div
+        className="reading-progress-fill"
+        style={{ transform: "scaleX(" + progress / 100 + ")" }}
+      />
     </div>
   );
 }

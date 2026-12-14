@@ -25,3 +25,9 @@ The live domain is hosted on Netlify. netlify.toml declares npm run build, the b
 The GitHub repository is SamuelEspinal/portfolio-website. Its existing production branch is master. The Netlify account, connected repository, production branch, and automatic deployment settings still require authenticated verification. Do not assume that pushing an editing branch publishes production.
 
 Before deployment, run npm ci, npm test, npm run build, and npm audit. Check mobile and desktop pages with npm run preview.
+
+## Formatting
+
+Run npm run format to format components, styles, and configuration. Run npm run format:check to check formatting without changing files.
+
+Project prose and equations keep their manually wrapped strings. Decorative wave markup lives in src/components/graphics, and the biography divider mask lives in public/graphics.
