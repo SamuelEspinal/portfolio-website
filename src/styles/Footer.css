@@ -1,7 +1,7 @@
 /* Footer Styles */
 .footer {
     margin-top: -10px;
-    background-color: #d68400;
+    background-color: var(--accent-deep);
     color: #ffffff;
     text-align: center;
     padding: 1rem 2rem;
@@ -32,4 +32,3 @@
     margin-top: 1rem;
     color: #dddddd;
   }
-  

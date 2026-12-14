@@ -4,12 +4,12 @@
   padding: 50px 20px;
   background-color: #1a1a1d;
   text-align: center;
-  color: #fca311;
+  color: var(--accent);
 }
 
 .highlight h2 {
   margin-bottom: 30px;
-  color: #fca311;
+  color: var(--accent);
   font-size: 2.5rem;
 }
 
@@ -79,7 +79,7 @@
   margin: 0 0 10px;
   font-size: 1.5rem;
   font-weight: bold;
-  color: #fca311;
+  color: var(--accent);
 }
 
 .project-card-content p {
@@ -91,7 +91,7 @@
 
 .project-card-content .btn {
   padding: 10px 15px;
-  background-color: #fca311;
+  background-color: var(--accent);
   color: #1a1a1d;
   border-radius: 5px;
   text-decoration: none;
@@ -100,7 +100,7 @@
 }
 
 .project-card-content .btn:hover {
-  background-color: #ffbe5c;
+  background-color: var(--accent-hover);
   color: #000;
 }
 

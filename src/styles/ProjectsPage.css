@@ -1,72 +1,125 @@
 .projects-page {
-  padding: 50px 20px;
-  color: white;
-  background-color: #1a1a1d;
+  max-width: 1200px;
+  margin-inline: auto;
+  padding: 48px 20px;
+  color: #e4e3e3;
   text-align: center;
 }
-
 .projects-page h1 {
-  font-size: 3rem; /* Make the title stand out more */
-  margin-bottom: 40px;
-  color: #fca311;
-  text-align: center;
-  margin-top: 50px; /* Pushes it away from the header */
+  margin: 32px 0 40px;
+  font-size: clamp(2rem, 4vw, 3rem);
+  color: var(--accent);
 }
-
 .projects-grid {
-  display: flex;
-  justify-content: center;
-  align-items: flex-start;
-  gap: 50px; /* Adjust the gap between cards */
-  margin-top: 50px;
-  flex-wrap: wrap; /* Allow cards to wrap for better responsiveness */
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  align-items: stretch;
+  gap: 28px;
+  margin-top: 32px;
+  text-align: left;
 }
-
 .projectPage-card {
   position: relative;
-  width: 40%; /* Scale down to 40% of the original size */
-  height: 400px;
-  max-width: 400px; /* Max width to ensure it doesn't get too large */
-  cursor: pointer;
-  overflow: hidden;
-  border-radius: 15px; /* Add more rounded corners */
-  transition: transform 0.3s ease, box-shadow 0.3s ease;
-}
-
-.projectPage-card:hover {
-  transform: translateY(-15px); /* Lift more to make it pop */
-  box-shadow: 0px 10px 30px rgba(255, 168, 7, 0.6); /* Add a more prominent shadow */
-}
-
-.card-image {
-  position: relative;
-  width: 100%;
-  height: 100%; /* Ensure the image fills the card */
-  background-size: cover; /* Scale and crop to cover the card area */
-  background-position: center;
-  background-repeat: no-repeat;
-  border-radius: 15px; /* Match card corners */
+  isolation: isolate;
   display: flex;
-  align-items: flex-end; /* Align the content to the bottom */
+  align-items: flex-end;
+  min-width: 0;
+  width: 100%;
+  max-width: 430px;
+  min-height: 460px;
+  overflow: hidden;
+  border: 1px solid color-mix(in srgb, var(--accent) 22%, transparent);
+  border-radius: 20px;
+  background: #111113;
+  color: #fff;
+  text-decoration: none;
+  text-align: left;
+  transition: border-color 240ms ease, transform 240ms ease;
 }
-
-/* Responsive Adjustments */
-@media (max-width: 768px) {
+.projectPage-card::after {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  background: linear-gradient(180deg, #11111300 10%, #11111325 32%, #111113dc 61%, #111113 85%);
+  pointer-events: none;
+}
+.projectPage-card .card-image {
+  position: absolute;
+  z-index: -2;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center 35%;
+  opacity: 0.85;
+  transition: transform 400ms ease, opacity 400ms ease;
+}
+.projectPage-card .card-content {
+  width: 100%;
+  padding: 112px 28px 28px;
+}
+.projectPage-card .card-content h2 {
+  color: #fff;
+  margin: 0 0 12px;
+  font-size: clamp(1.6rem, 3vw, 2rem);
+  letter-spacing: -0.035em;
+  line-height: 1.2;
+}
+.projectPage-card .card-content h2::before {
+  content: "";
+  display: block;
+  width: 32px;
+  height: 3px;
+  margin-bottom: 18px;
+  border-radius: 4px;
+  background: var(--accent);
+}
+.projectPage-card .card-content p {
+  color: #d1d1d5;
+  margin: 0 0 24px;
+  line-height: 1.7;
+  font-size: 0.9rem;
+}
+.projectPage-card .card-action {
+  color: var(--accent);
+  font-size: 0.875rem;
+}
+@media (hover: hover) {
+  .projectPage-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+  }
+  .projectPage-card:hover .card-image {
+    transform: scale(1.035);
+    opacity: 1;
+  }
+}
+.projectPage-card:focus-visible {
+  outline: 3px solid var(--accent);
+  outline-offset: 5px;
+}
+@media (max-width: 650px) {
   .projects-grid {
-    flex-direction: column;
-    align-items: center;
-    gap: 30px; /* Reduce spacing for smaller screens */
+    grid-template-columns: minmax(0, 1fr);
+    justify-items: center;
+    gap: 24px;
   }
-
-  .project-card {
-    width: 90%; /* Full width for smaller screens */
+  .projectPage-card {
+    min-height: 420px;
   }
-
-  .card-content h2 {
-    font-size: 1.3rem; /* Adjust title size for smaller screens */
+  .projectPage-card .card-content {
+    padding-inline: 24px;
   }
-
-  .card-content p {
-    font-size: 0.9rem; /* Adjust description size */
+}
+@media (prefers-reduced-motion: reduce) {
+  .projectPage-card,
+  .projectPage-card .card-image {
+    transition: none;
+  }
+  .projectPage-card:hover,
+  .projectPage-card:hover .card-image {
+    transform: none;
   }
 }

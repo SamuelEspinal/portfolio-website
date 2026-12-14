@@ -6,38 +6,33 @@
     "@fortawesome/fontawesome-svg-core": "^6.7.1",
     "@fortawesome/free-solid-svg-icons": "^6.7.1",
     "@fortawesome/react-fontawesome": "^0.2.2",
-    "axios": "^1.7.9",
-    "cra-template": "1.2.0",
     "emailjs-com": "^3.2.0",
-    "portfolio-website": "file:",
+    "katex": "^0.19.1",
+    "matter-js": "^0.20.0",
     "react": "^18.0.0",
     "react-dom": "^18.0.0",
-    "react-router-dom": "^6.14.0",
-    "react-scripts": "5.0.1",
-    "react-syntax-highlighter": "^15.6.1"
+    "react-router-dom": "^7.18.7",
+    "react-syntax-highlighter": "^16.1.2"
   },
   "scripts": {
-    "start": "react-scripts start",
-    "build": "react-scripts build",
-    "test": "react-scripts test",
-    "eject": "react-scripts eject"
+    "start": "vite --host 127.0.0.1 --port 3000",
+    "build": "vite build",
+    "test": "vitest run",
+    "test:watch": "vitest",
+    "preview": "vite preview --host 127.0.0.1 --port 4173"
   },
-  "eslintConfig": {
-    "extends": [
-      "react-app",
-      "react-app/jest"
-    ]
+  "devDependencies": {
+    "@testing-library/dom": "^10.4.2",
+    "@testing-library/jest-dom": "^6.9.1",
+    "@testing-library/react": "^16.3.3",
+    "@testing-library/user-event": "^14.6.15",
+    "@types/katex": "^0.16.8",
+    "@vitejs/plugin-react": "^6.3.1",
+    "jsdom": "^28.1.0",
+    "vite": "^8.4.2",
+    "vitest": "^5.1.2"
   },
-  "browserslist": {
-    "production": [
-      ">0.2%",
-      "not dead",
-      "not op_mini all"
-    ],
-    "development": [
-      "last 1 chrome version",
-      "last 1 firefox version",
-      "last 1 safari version"
-    ]
+  "engines": {
+    "node": ">=22.12.0"
   }
 }

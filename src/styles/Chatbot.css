@@ -9,7 +9,7 @@
 .chat-bubble {
   width: 60px;
   height: 60px;
-  background-color: #fca311;
+  background-color: var(--accent);
   border-radius: 50%;
   display: flex;
   justify-content: center;
@@ -70,7 +70,7 @@
 }
 
 .chat-header {
-  background-color: #fca311;
+  background-color: var(--accent);
   color: rgb(0, 0, 0);
   padding: 10px;
   align-content: right;
@@ -107,7 +107,7 @@
 }
 
 .chat-message.user {
-  background-color: #fca311;
+  background-color: var(--accent);
   align-self: flex-end;
   color: #fff;
   box-shadow: 0px 4px 6px rgba(0, 0, 0, 0.1);
@@ -126,7 +126,7 @@
 }
 
 .chat-footer button {
-  background-color: #fca311;
+  background-color: var(--accent);
   color: rgb(0, 0, 0);
   border: none;
   padding: 10px 20px;
@@ -151,7 +151,7 @@
 .typing-indicator .dot {
   width: 8px;
   height: 8px;
-  background-color: #fca311;
+  background-color: var(--accent);
   border-radius: 50%;
   animation: typing 1.5s infinite;
 }
@@ -184,7 +184,7 @@
 
 /* Chatbot Footer Suggestions */
 .chat-footer button.suggestion {
-  background-color: #fca311;
+  background-color: var(--accent);
   color: white;
   border: none;
   padding: 10px 20px;
@@ -224,4 +224,3 @@
 .chat-message.bot.fade-in {
   animation: fadeIn 0.5s ease forwards;
 }
-

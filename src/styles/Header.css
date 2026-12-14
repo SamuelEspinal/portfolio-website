@@ -36,16 +36,51 @@
 
 .nav-links a {
   text-decoration: none;
-  color: #fca311; 
+  color: var(--accent); 
   font-size: 1.2rem;
   transition: color 0.3s ease;
 }
 
 .nav-links a:hover {
-  color: #ffbe0b; 
+  color: var(--accent-hover); 
 }
 
 .logo a:hover {
-  color: #fca311; /* Optional: Add hover effect */
+  color: var(--accent); /* Optional: Add hover effect */
   transition: color 0.3s ease;
+}
+
+@media (max-width: 768px) {
+  .header {
+    position: sticky;
+    padding: 10px 0;
+  }
+
+  .nav {
+    flex-direction: column;
+    gap: 4px;
+    padding: 0 16px;
+  }
+
+  .logo {
+    font-size: 1.35rem;
+  }
+
+  .nav-links {
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .nav-links li {
+    margin: 0;
+  }
+
+  .nav-links a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+    padding: 8px 12px;
+    font-size: 1rem;
+  }
 }
